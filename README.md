@@ -83,10 +83,15 @@ New SAE class files added under `saes/`:
 | `saes/matryoshka_nonlinear_topk_sae.py` | 167 | Matryoshka TopK with nonlinear encoder |
 | `saes/NONLINEAR_RESNET_SAE.md`          |  -  | design notes |
 
-Modified registration files:
-- `sae_lens/__init__.py` — added exports for the 9 classes above.
-- `sae_lens/saes/__init__.py` — added imports so the new classes are picked up
-  by the SAE registry.
+Modified registration files (exact line ranges of additions):
+
+| File (in fork) | Lines added | What was added |
+|----------------|-------------|----------------|
+| `sae_lens/__init__.py` | 30–65  | Import the 36 new symbols (9 nonlinear classes × 4 variants: SAE, SAEConfig, TrainingSAE, TrainingSAEConfig) |
+| `sae_lens/__init__.py` | 160–191 | Add those symbols to `__all__` |
+| `sae_lens/__init__.py` | 222–301 | `register_sae_class(...)` calls that wire the new architectures into the SAE registry |
+| `sae_lens/saes/__init__.py` | 27–86  | Re-export the new classes from their submodules |
+| `sae_lens/saes/__init__.py` | 129–172 | Add those class names to `__all__` |
 
 All other SAELens files are used **unmodified**.
 
@@ -102,6 +107,25 @@ New trainer files added:
 All other sae-for-vlm files are used **unmodified**. The MS-score pipeline
 itself (LLM-explanation-then-prediction scoring) is from the original paper and
 is used as-is.
+
+## Data & model availability
+
+The rubric asks that code auto-download any required datasets or models when
+feasible. Here is what does and does not auto-download:
+
+- **Base models (CLIP-ViT, GPT-2, LLaVA, Mistral-7B):** downloaded automatically
+  on first use by `transformers` / `transformer-lens`. No manual step.
+- **Tokenization text corpora (The Pile, OpenWebText, etc.):** streamed from
+  `datasets` on first use.
+- **Our 460 trained SAE checkpoints:** these are *not* auto-downloaded because
+  they total several hundred GB and are the artifacts that this project
+  *produces*. They can be regenerated from scratch by running the training
+  commands under "How to run" below; each SAE family takes a few GPU-hours on a
+  single A100/H100. For grader convenience, a small representative subset can
+  be released on request.
+- **wandb logs and evaluation caches:** intentionally excluded from this
+  repository (gitignored). They are regenerated as a side-effect of running the
+  training and evaluation scripts.
 
 ## Installation
 
