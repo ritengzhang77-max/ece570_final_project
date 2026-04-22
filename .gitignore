@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual envs
+.venv/
+venv/
+env/
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Training artifacts (should not be committed)
+wandb/
+*.log
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.bin
+
+# Caches
+*.cache
+.pytest_cache/
+.mypy_cache/
+
+# Large data
+*.tar.gz
+*.zip
+*.npy
+*.npz
